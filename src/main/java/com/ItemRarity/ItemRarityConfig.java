@@ -66,7 +66,7 @@ public interface ItemRarityConfig extends Config
 			section = commonSection,
 			position = 1
 	)
-	default long getCommonItemValue()
+	default int getCommonItemValue()
 	{
 		return 1000;
 	}
@@ -99,7 +99,7 @@ public interface ItemRarityConfig extends Config
 			section = uncommonSection,
 			position = 1
 	)
-	default long getUncommonItemValue()
+	default int getUncommonItemValue()
 	{
 		return 12500;
 	}
@@ -133,7 +133,7 @@ public interface ItemRarityConfig extends Config
 			section = rareSection,
 			position = 1
 	)
-	default long getRareItemValue()
+	default int getRareItemValue()
 	{
 		return 125000;
 	}
@@ -168,7 +168,7 @@ public interface ItemRarityConfig extends Config
 			section = epicSection,
 			position = 1
 	)
-	default long getEpicItemValue()
+	default int getEpicItemValue()
 	{
 		return 1800000;
 	}
@@ -203,7 +203,7 @@ public interface ItemRarityConfig extends Config
 			section = legendarySection,
 			position = 1
 	)
-	default long getLegendaryItemValue()
+	default int getLegendaryItemValue()
 	{
 		return Integer.MAX_VALUE;
 	}
