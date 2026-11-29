@@ -52,6 +52,11 @@ public class ItemRarityPlugin extends Plugin
 		return configManager.getConfig(ItemRarityConfig.class);
 	}
 
+	ItemRarityConfig getConfig()
+	{
+		return config;
+	}
+
 	boolean getUseStoreValue()
 	{
 		return config.getUseStoreValue();

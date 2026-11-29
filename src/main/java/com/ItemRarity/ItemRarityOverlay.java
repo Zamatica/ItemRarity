@@ -6,14 +6,15 @@ import lombok.extern.slf4j.Slf4j;
 
 // Inventory/Items
 import net.runelite.api.ItemComposition;
+import net.runelite.api.gameval.InterfaceID;
 import net.runelite.api.widgets.WidgetItem;
+import net.runelite.api.widgets.WidgetUtil;
 import net.runelite.client.ui.overlay.WidgetItemOverlay;
 
 // UI
 import net.runelite.client.game.ItemManager;
 
 // ItemRarityPlugin
-import com.ItemRarity.ItemRarityConfig;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -75,6 +76,12 @@ public class ItemRarityOverlay extends WidgetItemOverlay
     @Override
     public void renderItemOverlay(Graphics2D graphics, int itemId, WidgetItem itemWidget)
     {
+        final int location = WidgetUtil.componentToInterface(itemWidget.getWidget().getId());
+
+        if (!plugin.getConfig().getDisplayBank() && location == InterfaceID.BANKMAIN) return;
+        if (!plugin.getConfig().getDisplayEquipment() && location == InterfaceID.WORNITEMS) return;
+        if (!plugin.getConfig().getDisplayInventory() && location == InterfaceID.INVENTORY) return;
+
         long price = itemPrice(itemId);
 
         if (plugin.getUseStackCount())

@@ -7,11 +7,55 @@ import java.awt.*;
 @ConfigGroup("itemRarity")
 public interface ItemRarityConfig extends Config
 {
+	@ConfigSection(
+			name = "Display",
+			description = "Settings for controlling when to render the item overlay.",
+			position = 0,
+			closedByDefault = true
+	)
+	final String display = "Display";
+
+	@ConfigItem(
+			name = "Display on Bank",
+			keyName = "displayBank",
+			description = "Controls whether to draw the item overlay for items in the bank.",
+			section = display
+	)
+	default boolean getDisplayBank() { return true; }
+
+	@ConfigItem(
+			name = "Display on Inventory",
+			keyName = "displayInventory",
+			description = "Controls whether to draw the item overlay for items in the bank.",
+			section = display
+	)
+	default boolean getDisplayInventory() { return true; }
+
+	@ConfigItem(
+			name = "Display on Equipped",
+			keyName = "displayEquipment",
+			description = "Controls whether to draw the item overlay for items currently equipped.",
+			section = display
+	)
+	default boolean getDisplayEquipment() { return true; }
+
+	// @ConfigItem()
+	// default String getIgnoredItems() { return ""; }
+
+	@ConfigSection(
+			name = "Pricing",
+			description = "Settings about what price to use when calculating item rarity",
+			closedByDefault = true,
+			position = 1
+	)
+	final String pricingSection = "pricingSection";
+
 	@ConfigItem(
 			keyName = "useStorePrice",
 			name = "Use Store Price",
 			description = "Whether to use the Store price",
-			position = 1
+			position = 1,
+			section = pricingSection
 	)
 	default boolean getUseStoreValue()
 	{
@@ -22,7 +66,8 @@ public interface ItemRarityConfig extends Config
 			keyName = "useGEPrice",
 			name = "Use GE Price",
 			description = "Whether to use the GE price",
-			position = 2
+			position = 2,
+			section = pricingSection
 	)
 	default boolean getUseGEValue()
 	{
@@ -33,7 +78,8 @@ public interface ItemRarityConfig extends Config
 			keyName = "useHAPrice",
 			name = "Use HA Price",
 			description = "Whether to use the HA price",
-			position = 3
+			position = 3,
+			section = pricingSection
 	)
 	default boolean getUseHAValue()
 	{
@@ -44,7 +90,8 @@ public interface ItemRarityConfig extends Config
 			keyName = "useStackCount",
 			name = "Use Stack Count",
 			description = "Whether to Calculate the rarity based on the number of items in the stack",
-			position = 4
+			position = 4,
+			section = pricingSection
 	)
 	default boolean getUseStackCount()
 	{
