@@ -7,19 +7,21 @@ import java.awt.*;
 @ConfigGroup("itemRarity")
 public interface ItemRarityConfig extends Config
 {
+	String GROUP = "itemRarity";
+
 	@ConfigSection(
 			name = "Display",
 			description = "Settings for controlling when to render the item overlay.",
 			position = 0,
 			closedByDefault = true
 	)
-	final String display = "Display";
+	final String displaySection = "Display";
 
 	@ConfigItem(
 			name = "Display on Bank",
 			keyName = "displayBank",
 			description = "Controls whether to draw the item overlay for items in the bank.",
-			section = display
+			section = displaySection
 	)
 	default boolean getDisplayBank() { return true; }
 
@@ -27,7 +29,7 @@ public interface ItemRarityConfig extends Config
 			name = "Display on Inventory",
 			keyName = "displayInventory",
 			description = "Controls whether to draw the item overlay for items in the bank.",
-			section = display
+			section = displaySection
 	)
 	default boolean getDisplayInventory() { return true; }
 
@@ -35,12 +37,23 @@ public interface ItemRarityConfig extends Config
 			name = "Display on Equipped",
 			keyName = "displayEquipment",
 			description = "Controls whether to draw the item overlay for items currently equipped.",
-			section = display
+			section = displaySection
 	)
 	default boolean getDisplayEquipment() { return true; }
 
-	// @ConfigItem()
-	// default String getIgnoredItems() { return ""; }
+	@ConfigItem(
+			name = "Ignore List",
+			keyName = "displayIgnoreList",
+			description = "List of items to ignore when rendering the overlay. Format: item1,item2,item3",
+			section = displaySection
+	)
+	default String getIgnoredItems() { return ""; }
+	@ConfigItem(
+			name = "",
+			keyName = "displayIgnoreList",
+			description = ""
+	)
+	void setIgnoreItems(String ignoreItems);
 
 	@ConfigSection(
 			name = "Pricing",

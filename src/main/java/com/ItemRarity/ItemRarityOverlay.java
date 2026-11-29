@@ -26,14 +26,17 @@ public class ItemRarityOverlay extends WidgetItemOverlay
     private static final int INVENTORY_SIZE = 28;
 
     private final ItemRarityPlugin plugin;
+    private final ItemRarityConfig config;
     private final ItemManager itemManager;
 
     @Inject
-    private ItemRarityOverlay(ItemRarityPlugin plugin, ItemManager itemManager)
+    private ItemRarityOverlay(ItemRarityPlugin plugin, ItemManager itemManager, ItemRarityConfig config)
     {
         this.plugin = plugin;
+        this.config = config;
         this.itemManager = itemManager;
 
+        showOnInterfaces(InterfaceID.EQUIPMENT);
         showOnEquipment();
         showOnInventory();
         showOnBank();
@@ -78,9 +81,12 @@ public class ItemRarityOverlay extends WidgetItemOverlay
     {
         final int location = WidgetUtil.componentToInterface(itemWidget.getWidget().getId());
 
-        if (!plugin.getConfig().getDisplayBank() && location == InterfaceID.BANKMAIN) return;
-        if (!plugin.getConfig().getDisplayEquipment() && location == InterfaceID.WORNITEMS) return;
-        if (!plugin.getConfig().getDisplayInventory() && location == InterfaceID.INVENTORY) return;
+        if (plugin.isIgnoredItem(itemId)) return;
+
+        if (!config.getDisplayBank() && location == InterfaceID.BANKMAIN) return;
+        if (!config.getDisplayEquipment() && location == InterfaceID.WORNITEMS) return;
+        if (!config.getDisplayInventory() && location == InterfaceID.INVENTORY) return;
+
 
         long price = itemPrice(itemId);
 
