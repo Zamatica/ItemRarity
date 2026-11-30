@@ -7,11 +7,68 @@ import java.awt.*;
 @ConfigGroup("itemRarity")
 public interface ItemRarityConfig extends Config
 {
+	String GROUP = "itemRarity";
+
+	@ConfigSection(
+			name = "Display",
+			description = "Settings for controlling when to render the item overlay.",
+			position = 0,
+			closedByDefault = true
+	)
+	final String displaySection = "Display";
+
+	@ConfigItem(
+			name = "Display on Bank",
+			keyName = "displayBank",
+			description = "Controls whether to draw the item overlay for items in the bank.",
+			section = displaySection
+	)
+	default boolean getDisplayBank() { return true; }
+
+	@ConfigItem(
+			name = "Display on Inventory",
+			keyName = "displayInventory",
+			description = "Controls whether to draw the item overlay for items in the bank.",
+			section = displaySection
+	)
+	default boolean getDisplayInventory() { return true; }
+
+	@ConfigItem(
+			name = "Display on Equipped",
+			keyName = "displayEquipment",
+			description = "Controls whether to draw the item overlay for items currently equipped.",
+			section = displaySection
+	)
+	default boolean getDisplayEquipment() { return true; }
+
+	@ConfigItem(
+			name = "Ignore List",
+			keyName = "displayIgnoreList",
+			description = "List of items to ignore when rendering the overlay. Format: item1,item2,item3",
+			section = displaySection
+	)
+	default String getIgnoredItems() { return ""; }
+	@ConfigItem(
+			name = "",
+			keyName = "displayIgnoreList",
+			description = ""
+	)
+	void setIgnoreItems(String ignoreItems);
+
+	@ConfigSection(
+			name = "Pricing",
+			description = "Settings about what price to use when calculating item rarity",
+			closedByDefault = true,
+			position = 1
+	)
+	final String pricingSection = "pricingSection";
+
 	@ConfigItem(
 			keyName = "useStorePrice",
 			name = "Use Store Price",
 			description = "Whether to use the Store price",
-			position = 1
+			position = 1,
+			section = pricingSection
 	)
 	default boolean getUseStoreValue()
 	{
@@ -22,7 +79,8 @@ public interface ItemRarityConfig extends Config
 			keyName = "useGEPrice",
 			name = "Use GE Price",
 			description = "Whether to use the GE price",
-			position = 2
+			position = 2,
+			section = pricingSection
 	)
 	default boolean getUseGEValue()
 	{
@@ -33,7 +91,8 @@ public interface ItemRarityConfig extends Config
 			keyName = "useHAPrice",
 			name = "Use HA Price",
 			description = "Whether to use the HA price",
-			position = 3
+			position = 3,
+			section = pricingSection
 	)
 	default boolean getUseHAValue()
 	{
@@ -44,7 +103,8 @@ public interface ItemRarityConfig extends Config
 			keyName = "useStackCount",
 			name = "Use Stack Count",
 			description = "Whether to Calculate the rarity based on the number of items in the stack",
-			position = 4
+			position = 4,
+			section = pricingSection
 	)
 	default boolean getUseStackCount()
 	{
@@ -220,4 +280,28 @@ public interface ItemRarityConfig extends Config
 	{
 		return new Color(255 / 255f, 120 / 255f, 0 / 255f, 195 / 255f);
 	}
+
+	@ConfigSection(
+			name = "Rarity Overrides",
+			description = "Overrides an item's rarity, regardless of price. Format: item1:rarity,item2:rarity,item3:rarity",
+			position = 10,
+			closedByDefault = true
+	)
+	final String OverridesSection = "overridesSection";
+
+	@ConfigItem(
+			keyName = "rarityOverrides",
+			name = "",
+			description = "Overrides an item's rarity, regardless of price. Format: item1:rarity,item2:rarity,item3:rarity",
+			position = 1,
+			section = OverridesSection
+	)
+	default String getRarityOverrides() { return ""; }
+
+	@ConfigItem(
+			keyName = "rarityOverrides",
+			name = "Rarity Overrides",
+			description = "Overrides an item's rarity, regardless of price. Format: item1:rarity,item2:rarity,item3:rarity"
+	)
+	void setRarityOverrides(final String rarityOverrides);
 }
