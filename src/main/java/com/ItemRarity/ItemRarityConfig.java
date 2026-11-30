@@ -280,4 +280,28 @@ public interface ItemRarityConfig extends Config
 	{
 		return new Color(255 / 255f, 120 / 255f, 0 / 255f, 195 / 255f);
 	}
+
+	@ConfigSection(
+			name = "Rarity Overrides",
+			description = "Overrides an item's rarity, regardless of price. Format: item1:rarity,item2:rarity,item3:rarity",
+			position = 10,
+			closedByDefault = true
+	)
+	final String OverridesSection = "overridesSection";
+
+	@ConfigItem(
+			keyName = "rarityOverrides",
+			name = "",
+			description = "Overrides an item's rarity, regardless of price. Format: item1:rarity,item2:rarity,item3:rarity",
+			position = 1,
+			section = OverridesSection
+	)
+	default String getRarityOverrides() { return ""; }
+
+	@ConfigItem(
+			keyName = "rarityOverrides",
+			name = "Rarity Overrides",
+			description = "Overrides an item's rarity, regardless of price. Format: item1:rarity,item2:rarity,item3:rarity"
+	)
+	void setRarityOverrides(final String rarityOverrides);
 }

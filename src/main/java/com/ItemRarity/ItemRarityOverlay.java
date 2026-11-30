@@ -42,40 +42,6 @@ public class ItemRarityOverlay extends WidgetItemOverlay
         showOnBank();
     }
 
-    private long itemPrice(int itemId)
-    {
-        // Used to get High Alch Price
-        ItemComposition itemDef = itemManager.getItemComposition(itemId);
-
-        long maxPrice = 0;
-
-        // Get GE price and High Alch Price
-        final long gePrice = itemManager.getItemPrice(itemId);
-
-        // High Alch Price
-        final long haPrice = itemDef.getHaPrice();
-
-        // Store Price of the item
-        final long storePrice = itemDef.getPrice();
-
-        if (plugin.getUseStoreValue())
-        {
-            maxPrice = Long.max(storePrice, maxPrice);
-        }
-
-        if (plugin.getUseGEValue())
-        {
-            maxPrice = Long.max(gePrice, maxPrice);
-        }
-
-        if (plugin.getUseHAValue())
-        {
-            maxPrice = Long.max(haPrice, maxPrice);
-        }
-
-        return maxPrice;
-    }
-
     @Override
     public void renderItemOverlay(Graphics2D graphics, int itemId, WidgetItem itemWidget)
     {
@@ -84,29 +50,18 @@ public class ItemRarityOverlay extends WidgetItemOverlay
         if (plugin.isIgnoredItem(itemId)) return;
 
         if (!config.getDisplayBank() && location == InterfaceID.BANKMAIN) return;
-        if (!config.getDisplayEquipment() && location == InterfaceID.WORNITEMS) return;
         if (!config.getDisplayInventory() && location == InterfaceID.INVENTORY) return;
-
-
-        long price = itemPrice(itemId);
-
-        if (plugin.getUseStackCount())
-        {
-            price *= itemWidget.getQuantity();
-        }
+        if (!config.getDisplayEquipment() && (location == InterfaceID.WORNITEMS || location == InterfaceID.EQUIPMENT)) return;
 
         // Get Rarity Color
-        final Color color = plugin.getRarityColor(price);
+        final Color color = plugin.getRarityColor(itemId, itemWidget.getQuantity());
 
         // Null check and alpha optimization
-        if (color == null || color.getAlpha() == 0)
-        {
-            return;
-        }
-
-        Rectangle bounds = itemWidget.getCanvasBounds();
+        if (color == null || color.getAlpha() == 0) return;
 
         final BufferedImage outline = itemManager.getItemOutline(itemId, itemWidget.getQuantity(), color);
+
+        final Rectangle bounds = itemWidget.getCanvasBounds();
         graphics.drawImage(outline, (int)bounds.getX(), (int)bounds.getY(), null);
     }
 }
