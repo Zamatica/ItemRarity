@@ -103,7 +103,6 @@ public class ItemRarityPlugin extends Plugin
 		try {
 			// MapSplitters return immutable maps :(
 			overrides = new HashMap<>(overrideSplitter.split(config.getRarityOverrides()));
-			log.debug("Overrides: {}", overrides);
 		} catch (Exception e) {
 			log.error("Error loading overrides!", e);
 		}
@@ -158,10 +157,10 @@ public class ItemRarityPlugin extends Plugin
 				.createSubMenu();
 
 		overrides.createMenuEntry(0)
-				.setOption(Rarity.Reset)
+				.setOption("Reset")
 				.setTarget(first.getTarget())
 				.setType(MenuAction.RUNELITE)
-				.onClick(__ -> updateOverride(itemName, Rarity.Reset));
+				.onClick(__ -> updateOverride(itemName, ""));
 
 		Rarity.Rarities.forEach(
 				itemRarity -> overrides.createMenuEntry(0)
@@ -176,35 +175,11 @@ public class ItemRarityPlugin extends Plugin
 	private void updateOverride(final String itemName, final String rarity) {
         log.debug("Updating override for item: {} rarity: {}", itemName, rarity);
 
-		if (Rarity.Reset.equals(rarity)) overrides.remove(itemName);
+		if (rarity.isEmpty()) overrides.remove(itemName);
 		else overrides.put(itemName, rarity);
 
 		config.setRarityOverrides(overrideJoiner.join(overrides));
 	}
-
-	// ---- Ignore List ---- //
-
-	private void updateIgnoreItemList(String itemName)
-	{
-		if (itemName == null)
-		{
-			log.warn("ItemRarity: Ignore item name is null!!");
-			return;
-		}
-        log.debug("ItemRarity updateIgnoreItemList: {}", itemName);
-
-		if (ignoreItemList.contains(itemName)) ignoreItemList.remove(itemName);
-		else ignoreItemList.add(itemName);
-
-		config.setIgnoreItems(Text.toCSV(ignoreItemList));
-	}
-
-	boolean isIgnoredItem(int itemId)
-	{
-		return ignoreItemList.contains(itemManager.getItemComposition(itemId).getName());
-	}
-
-	// ---- Pricing ---- //
 
 	@Nullable
 	Color getRarityColor(final int itemId, final int quantity)
@@ -235,6 +210,30 @@ public class ItemRarityPlugin extends Plugin
 
 		return config.getLegendaryItemColor();
 	}
+
+	// ---- Ignore List ---- //
+
+	private void updateIgnoreItemList(String itemName)
+	{
+		if (itemName == null)
+		{
+			log.warn("ItemRarity: Ignore item name is null!!");
+			return;
+		}
+        log.debug("ItemRarity updateIgnoreItemList: {}", itemName);
+
+		if (ignoreItemList.contains(itemName)) ignoreItemList.remove(itemName);
+		else ignoreItemList.add(itemName);
+
+		config.setIgnoreItems(Text.toCSV(ignoreItemList));
+	}
+
+	boolean isIgnoredItem(int itemId)
+	{
+		return ignoreItemList.contains(itemManager.getItemComposition(itemId).getName());
+	}
+
+	// ---- Pricing ---- //
 
 	private long getItemPrice(int itemId)
 	{

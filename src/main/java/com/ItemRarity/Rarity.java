@@ -3,8 +3,6 @@ package com.ItemRarity;
 import com.google.common.collect.ImmutableSet;
 
 public abstract class Rarity {
-    public static final String Reset = "Reset";
-
     public static final String Common = "Common";
 
     public static final String Uncommon = "Uncommon";
